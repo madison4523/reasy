@@ -1,6 +1,9 @@
+// WHAT: Form 表单组件，支持校验、受控、ref 操作
+// WHY: 统一表单管理，支持校验和数据收集，便于扩展
+// HOW: 通过 context 传递状态，useStore 管理数据，forwardRef 暴露方法
 import React, { ReactNode, createContext, forwardRef, useImperativeHandle } from 'react'
 import { ValidateError } from 'async-validator'
-import useStore, { FormState }from './useStore';
+import useStore, { FormState } from './useStore';
 export type RenderProps = (form: FormState) => ReactNode
 export interface FormProps {
   /**表单名称，会作为表单字段 id 前缀使用 */

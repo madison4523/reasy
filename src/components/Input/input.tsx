@@ -1,3 +1,6 @@
+// WHAT: Input 输入框组件，支持多种扩展（图标、前后缀、大小、禁用）
+// WHY: 表单基础控件，适用于各种输入场景，支持自定义样式和功能
+// HOW: 通过 props 控制样式和行为，forwardRef 支持 ref，classNames 动态拼接
 import React, { ReactElement, InputHTMLAttributes, ChangeEvent, forwardRef } from 'react'
 import classNames from 'classnames'
 import { IconProp } from '@fortawesome/fontawesome-svg-core'
@@ -19,16 +22,18 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLElement>, 'size
 }
 
 /**
- * Input 输入框 通过鼠标或键盘输入内容，是最基础的表单域的包装。
- * 
+ * WHAT: Input 输入框组件，支持多种扩展（图标、前后缀、大小、禁用）
+ * WHY: 表单基础控件，适用于各种输入场景，支持自定义样式和功能
+ * HOW: 通过 props 控制样式和行为，forwardRef 支持 ref，classNames 动态拼接
  * ~~~js
- * // 这样引用
  * import { Input } from 'vikingship'
  * ~~~
- * 
  * 支持 HTMLInput 的所有基本属性
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
+  // WHAT: 解构 props，获取所有配置项
+  // WHY: 便于后续使用和扩展
+  // HOW: 取出 disabled、size、icon、prepend、append、style、restProps
   const {
     disabled,
     size,
@@ -38,6 +43,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     style,
     ...restProps
   } = props
+  // WHAT: 计算输入框样式 class
+  // WHY: 支持多种状态和组合
+  // HOW: classNames 拼接
   const cnames = classNames('viking-input-wrapper', {
     [`input-size-${size}`]: size,
     'is-disabled': disabled,
@@ -45,6 +53,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     'input-group-append': !!append,
     'input-group-prepend': !!prepend
   })
+  // WHAT: 处理受控组件 value
+  // WHY: 保证 value 不为 undefined/null，避免 React 报错
+  // HOW: fixControlledValue
   const fixControlledValue = (value: any) => {
     if (typeof value === 'undefined' || value === null) {
       return ''
@@ -55,6 +66,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     delete restProps.defaultValue
     restProps.value = fixControlledValue(props.value)
   }
+  // WHAT: 渲染输入框结构
+  // WHY: 支持图标、前后缀、禁用等
+  // HOW: 条件渲染各部分，forwardRef 绑定 ref
   return (
     <div className={cnames} style={style}>
       {prepend && <div className="viking-input-group-prepend">{prepend}</div>}
