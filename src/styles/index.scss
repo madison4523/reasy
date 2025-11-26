@@ -1,44 +1,95 @@
-// config
+/**
+ * VikingShip 组件库样式主入口
+ * 
+ * What（是什么）：
+ *   汇总所有样式文件，最终打包成一个 dist/index.css
+ * 
+ * Why（为什么这样组织）：
+ *   1. 模块化：每个组件有独立样式文件，易于维护
+ *   2. 复用：通过变量(_variables.scss)和 mixin(_mixin.scss)避免重复代码
+ *   3. 样式重置：_reboot.scss 统一浏览器默认样式
+ *   4. 主题定制：修改 _variables.scss 即可更换主题色
+ * 
+ * How（加载顺序）：时
+ *   1. 变量 → 2. 样式重置 → 3. mixin/动画 → 4. 组件样式
+ *   顺序很重要！组件样式需要使用变量和 mixin
+ */
+
+// ==================== 1. 配置层 ====================
+// 全局变量：主题色、尺寸、字体等
+// Why 最先加载？后续所有文件都需要使用这些变量
 @import "variables";
 
-//layout
+// ==================== 2. 基础层 ====================
+// 样式重置：统一浏览器默认样式（类似 normalize.css）
+// 包含：box-sizing、margin/padding 重置、字体设置等
 @import "reboot";
 
-//mixin
+// ==================== 3. 工具层 ====================
+// Mixin（混入）：可复用的样式片段
+// 例如：button-size、zoom-animation 等
 @import "mixin";
 
-// animation
+// 动画定义：fade-in、slide-down 等关键帧动画
 @import "animation";
-// button
 
+// ==================== 4. 组件层 ====================
+// 按字母顺序导入所有组件样式
+// Why 字母顺序？方便查找和维护
+
+// 按钮组件
 @import "../components/Button/style";
 
-//alert
+// 警告提示组件
 @import "../components/Alert/style";
 
-// menu
+// 菜单组件
 @import "../components/Menu/style";
 
-//navs
+// 标签页组件（导航）
 @import "../components/Tabs/style";
 
-// icon
+// 图标组件
 @import "../components/Icon/style";
 
-//input
+// 输入框组件
 @import "../components/Input/style";
 
-//auto-complete
+// 自动补全组件
 @import "../components/AutoComplete/style";
 
-//select
+// 选择器组件
 @import "../components/Select/style";
 
-//upload
+// 文件上传组件
 @import "../components/Upload/style";
 
-//progress
+// 进度条组件
 @import "../components/Progress/style";
 
-// form
+// 表单组件
 @import "../components/Form/style";
+
+/**
+ * 样式架构说明：
+ * 
+ * 1. BEM 命名规范
+ *    .btn（块）
+ *    .btn__icon（元素）
+ *    .btn--primary（修饰符）
+ *    避免样式冲突
+ * 
+ * 2. 变量命名
+ *    $primary（主题色）
+ *    $btn-padding-y（垂直内边距）
+ *    $font-size-base（基础字体大小）
+ * 
+ * 3. Mixin 使用
+ *    @include button-size($padding-y, $padding-x)
+ *    复用按钮尺寸样式
+ * 
+ * 4. 主题定制
+ *    创建 custom-variables.scss 覆盖默认变量：
+ *    $primary: #ff6600 !default; // 橙色主题
+ *    @import "vikingship/src/styles/index.scss";
+ */
