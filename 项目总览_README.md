@@ -128,7 +128,14 @@ vikingship/
 ```typescript
 // Button 组件类型（交叉类型 + 工具类型）
 type NativeButtonProps = BaseButtonProps & ButtonHTMLAttributes<HTMLElement>
-type AnchorButtonProps = BaseButtonProps & AnchorHTMLAttributes<HTMLElement>
+// 这里的 `&` 符号在 TypeScript 中表示“交叉类型 (Intersection Types)”。
+// 它用于将多个类型合并为一个新类型，新类型将包含所有合并类型的所有成员。
+//
+// 在 `type NativeButtonProps = BaseButtonProps & ButtonHTMLAttributes<HTMLElement>` 中：
+// `NativeButtonProps` 类型将同时拥有 `BaseButtonProps` 的所有属性，
+// 以及 `ButtonHTMLAttributes<HTMLElement>` 的所有标准 HTML 按钮属性（如 `onClick`, `disabled` 等）。
+//
+// 这样做的目的是为了创建一个既包含自定义属性又包含原生 HTML 属性的完整类型定义。
 export type ButtonProps = Partial<NativeButtonProps & AnchorButtonProps>
 ```
 
@@ -166,6 +173,7 @@ function useClickOutside(ref: RefObject<HTMLElement>, handler: Function) {
   }, [ref, handler])
 }
 ```
+
 
 **应用场景**：Select 下拉框、Menu 菜单自动关闭
 

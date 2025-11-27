@@ -1,16 +1,26 @@
-$alert-colors: 
-(
-  "default":    $primary,
-  "success":    $success,
-  "warning":    $warning,
-  "danger":     $danger,
+/**
+ * Alert 组件样式
+ * 
+ * What: 定义 Alert 组件的基础样式和四种主题变体
+ * How: 使用 Sass Map 管理颜色，@each 循环生成变体类名
+ */
+
+// 定义 Alert 的四种类型对应的颜色变量
+$alert-colors: (
+  "default": $primary,
+  "success": $success,
+  "warning": $warning,
+  "danger": $danger,
 );
+
 .viking-alert {
   position: relative;
   padding: $alert-padding-y $alert-padding-x;
   margin-bottom: $alert-margin-bottom;
   border: $alert-border-width solid transparent;
   border-radius: $alert-border-radius;
+
+  // 关闭按钮样式
   .viking-alert-close {
     position: absolute;
     top: 0;
@@ -19,17 +29,30 @@ $alert-colors:
     color: inherit;
     cursor: pointer;
   }
+
+  // 标题样式
   .bold-title {
     font-weight: $font-weight-bold;
   }
+
+  // 描述信息样式
   .viking-alert-desc {
     font-size: $alert-description-font-size;
     margin: $alert-description-top-margin 0 0;
   }
 }
+
+/**
+ * 循环生成不同类型的 Alert 样式
+ * 
+ * What: 遍历 $alert-colors map
+ * How: 
+ *   - 使用插值表达式动态生成类名（如 .viking-alert-success）
+ *   - alert-style: 调用 mixin 生成背景色、边框色和文字颜色
+ *   - darken 函数: 让边框颜色比背景色稍深一点，增加层次感
+ */
 @each $color, $value in $alert-colors {
   .viking-alert-#{$color} {
     @include alert-style($value, darken($value, 5%), $white);
   }
 }
-

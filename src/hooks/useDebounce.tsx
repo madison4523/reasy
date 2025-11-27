@@ -49,10 +49,8 @@
 import { useState, useEffect } from 'react'
 
 function useDebounce(value: any, delay = 300) {
-  // 内部状态：存储延迟后的值
   const [debouncedValue, setDebouncedValue] = useState(value)
 
-  // 每次 value 或 delay 变化时执行
   useEffect(() => {
     // 设置定时器：delay 毫秒后更新 debouncedValue
     const handler = window.setTimeout(() => {
@@ -71,11 +69,11 @@ function useDebounce(value: any, delay = 300) {
      * 2. value 或 delay 变化时（下次 useEffect 执行前）
      */
     return () => {
-      clearTimeout(handler) // 清除定时器
+      clearTimeout(handler)
     }
-  }, [value, delay]) // 依赖数组：只在这两个值变化时重新执行
+  }, [value, delay])
 
-  return debouncedValue // 返回防抖后的值
+  return debouncedValue
 }
 
-export default useDebounce;
+export default useDebounce

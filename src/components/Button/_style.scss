@@ -1,24 +1,71 @@
+/**
+ * 技术亮点（面试重点）：
+ *   - Sass 变量和 mixin 的应用
+ *   - & 父选择器引用（嵌套选择器）
+ *   - pointer-events: none 禁用子元素交互
+ *   - transition 平滑过渡动画
+ */
+
 .btn {
-  position: relative;
+  position: relative; // 为伪元素定位做准备（如涟漪效果）
   display: inline-block;
   font-weight: $btn-font-weight;
   line-height: $btn-line-height;
   color: $body-color;
-  white-space: nowrap;
-  text-align: center;
-  vertical-align: middle;
-  background-image: none;
-  border: $btn-border-width solid transparent;
-  @include button-size( $btn-padding-y,  $btn-padding-x,  $btn-font-size,  $border-radius);
-  box-shadow: $btn-box-shadow;
-  cursor: pointer;
+  white-space: nowrap; // 文字不换行（按钮内容保持一行）
+  text-align: center; // 文字居中
+  vertical-align: middle; // 垂直对齐方式
+
+  background-image: none; // 清除浏览器默认背景图
+  border: $btn-border-width solid transparent; // 边框（透明，等待类型样式覆盖）
+  @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $border-radius);
+
+  box-shadow: $btn-box-shadow; // 阴影效果（轻微立体感）
+  cursor: pointer; // 鼠标悬停显示手型
+
+  /**
+   * transition 过渡动画（关键）
+   * 
+   * What：$btn-transition 通常是 "all 0.15s ease-in-out"
+   * Why：鼠标悬停/点击时，颜色、阴影等变化更平滑
+   * How：CSS transition 自动在两个状态间插值
+   * 
+   * 面试点：为什么不用 animation？
+   * - transition：简单的状态切换（A → B）
+   * - animation：复杂的关键帧动画（A → B → C → ...）
+   */
   transition: $btn-transition;
+
+  /**
+   * What：&.disabled 或 &[disabled] 选择器
+   * - &.disabled 编译为 .btn.disabled（同时有两个 class）
+   * - &[disabled] 编译为 .btn[disabled]（有禁用属性）
+   * 
+   * How 生效：
+   * <button className="btn disabled">...</button>
+   * 或
+   * <button className="btn" disabled>...</button>
+   */
   &.disabled,
   &[disabled] {
-    cursor: not-allowed;
+    cursor: not-allowed; // 鼠标显示禁止图标
     opacity: $btn-disabled-opacity;
-    box-shadow: none;
-    > * {
+    box-shadow: none; // 移除阴影（无立体感）
+
+    /**
+     * > * 子选择器（关键技巧）
+     * 
+     * What：选择 .btn 下的所有直接子元素
+     * Why：禁用按钮时，内部的图标、文字等都不应响应点击
+     * How：pointer-events: none 禁用所有鼠标事件
+     * 
+     * 面试点：为什么需要这个？
+     * - disabled 属性只对 button 元素生效
+     * - 但 button 内部可能有 <span>、<Icon> 等子元素
+     * - 如果子元素有自己的事件监听，仍然会触发
+     * - pointer-events: none 彻底禁用所有交互
+     */
+    >* {
       pointer-events: none;
     }
   }
@@ -27,39 +74,151 @@
 .btn-lg {
   @include button-size($btn-padding-y-lg, $btn-padding-x-lg, $btn-font-size-lg, $btn-border-radius-lg);
 }
+
 .btn-sm {
   @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $btn-font-size-sm, $btn-border-radius-sm);
 }
 
+/**
+ * .btn-primary - 主要按钮（品牌色）
+ * 
+ * What：蓝色背景，白色文字（通常用于主要操作）
+ * How：调用 button-style mixin
+ * 
+ * @include button-style 参数说明：
+ * - $background：背景色（$primary 蓝色）
+ * - $border：边框色（$primary）
+ * - $color：文字色（$white 白色）
+ * - hover/active 状态的颜色会自动计算（加深/变亮）
+ * 
+ * 使用：className="btn btn-primary"
+ */
 .btn-primary {
   @include button-style($primary, $primary, $white)
 }
+
 .btn-danger {
   @include button-style($danger, $danger, $white)
 }
 
+/**
+ * .btn-default - 默认按钮（次要操作）
+ * 
+ * What：白色背景，灰色边框，深色文字
+ * Why 参数更多？
+ * - $white：默认背景色
+ * - $gray-400：默认边框色
+ * - $body-color：默认文字色
+ * - $white：hover 背景色
+ * - $primary：hover 边框色
+ * - $primary：hover 文字色
+ * 
+ * How mixin 工作：
+ * button-style 会生成：
+ * - 默认状态：白底灰边
+ * - hover 状态：白底蓝边蓝字
+ * - active 状态：略深一点
+ * 
+ * 使用：className="btn btn-default"（或省略，因为是默认值）
+ */
 .btn-default {
   @include button-style($white, $gray-400, $body-color, $white, $primary, $primary)
 }
 
+/**
+ * .btn-link - 链接样式按钮（特殊）
+ * 
+ * What：无背景、无边框、无阴影，看起来像普通链接
+ * Why 不用 mixin？
+ * - 样式差异太大，不适合用 button-style mixin
+ * - 需要自定义下划线、悬停效果等
+ * 
+ * 使用场景：
+ * - 表单中的"忘记密码"、"返回"等次要操作
+ * - 需要跳转但风格要轻量化
+ * 
+ * 使用：className="btn btn-link" href="..."
+ */
 .btn-link {
-  font-weight: $font-weight-normal;
-  color: $btn-link-color;
-  text-decoration: $link-decoration;
-  box-shadow: none;
+  font-weight: $font-weight-normal; // 正常粗细（不加粗）
+  color: $btn-link-color; // 链接蓝色
+  text-decoration: $link-decoration; // 下划线（通常 none）
+  box-shadow: none; // 无阴影
+
+  /**
+   * hover 状态
+   * 
+   * What：鼠标悬停时，颜色加深，显示下划线
+   * Why 用 &:hover？
+   * - & 代表 .btn-link
+   * - &:hover 编译为 .btn-link:hover
+   */
   &:hover {
-    color: $btn-link-hover-color;
-    text-decoration: $link-hover-decoration; 
+    color: $btn-link-hover-color; // 深蓝色
+    text-decoration: $link-hover-decoration; // 下划线（underline）
   }
+
+  /**
+   * focus 状态（键盘导航）
+   * 
+   * What：Tab 键聚焦时的样式
+   * Why 需要？
+   * - 无障碍访问（Accessibility）
+   * - 键盘用户需要看到焦点位置
+   */
   &:focus,
   &.focus {
-    text-decoration: $link-hover-decoration;
-    box-shadow: none;
+    text-decoration: $link-hover-decoration; // 下划线
+    box-shadow: none; // 无阴影（避免干扰）
   }
+
+  /**
+   * disabled 状态
+   * 
+   * What：禁用时，灰色文字，禁用所有交互
+   * Why pointer-events: none？
+   * - a 标签没有 disabled 属性
+   * - 需要通过 CSS 禁用点击
+   */
   &:disabled,
   &.disabled {
     color: $btn-link-disabled-color;
-    pointer-events: none;
+    pointer-events: none; // 禁用点击（关键）
   }
 }
 
+/**
+ * 面试常见问题：
+ * 
+ * Q1：为什么用 Sass 而不是纯 CSS？
+ * A：
+ * - 变量：统一管理颜色、尺寸，方便主题定制
+ * - Mixin：复用样式逻辑，减少重复代码
+ * - 嵌套：代码组织更清晰，编译后自动生成选择器
+ * - 函数：自动计算 hover 颜色（darken、lighten）
+ * 
+ * Q2：& 符号有什么作用？
+ * A：
+ * - & 代表父选择器
+ * - &.disabled 编译为 .btn.disabled（同时有两个 class）
+ * - &:hover 编译为 .btn:hover（伪类）
+ * - 好处：避免重复写选择器，代码更简洁
+ * 
+ * Q3：为什么禁用按钮需要 pointer-events: none？
+ * A：
+ * - disabled 属性只对 button 生效
+ * - 子元素（如 Icon）可能有自己的事件监听
+ * - pointer-events: none 彻底禁用所有交互
+ * 
+ * Q4：mixin 和 extend 有什么区别？
+ * A：
+ * - mixin：复制代码到每个使用的地方（代码量大，但更灵活）
+ * - extend：生成公共选择器（代码量小，但可能产生意外的级联）
+ * - button-size 用 mixin：因为参数不同，无法 extend
+ * 
+ * Q5：transition 和 animation 的区别？
+ * A：
+ * - transition：简单的状态切换（hover、focus），需要触发
+ * - animation：复杂的关键帧动画，可以自动播放、循环
+ * - 按钮通常用 transition：性能好，代码简单
+ */
