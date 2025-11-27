@@ -2,7 +2,7 @@ import React from 'react'
 import { ComponentStory, ComponentMeta } from '@storybook/react'
 import { Input } from './input'
 export default {
-  title: '第九章：Input',
+  title: 'Input',
   id: 'Input',
   component: Input,
   decorators: [
@@ -57,7 +57,7 @@ export const EPandInput = () => (
       defaultValue="google"
       append=".com"
     />
-    
+
   </>
 )
 

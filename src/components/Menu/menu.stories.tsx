@@ -3,7 +3,7 @@ import { ComponentStory, ComponentMeta } from '@storybook/react'
 import Menu from './index'
 
 export default {
-  title: '第六章：Menu',
+  title: 'Menu',
   id: 'Menu',
   component: Menu,
   subcomponents: { 'SubMenu': Menu.SubMenu, 'Item': Menu.Item }
@@ -19,14 +19,14 @@ export const ADefaultMenu: ComponentStory<typeof Menu> = (args) => (
     </Menu.Item>
     <Menu.Item disabled>
       disabled
-    </Menu.Item> 
+    </Menu.Item>
     <Menu.SubMenu title="下拉选项">
       <Menu.Item>
         下拉选项一
       </Menu.Item>
       <Menu.Item>
         下拉选项二
-      </Menu.Item>    
+      </Menu.Item>
     </Menu.SubMenu>
   </Menu>
 )
@@ -45,12 +45,12 @@ export const BClickMenu: ComponentStory<typeof Menu> = (args) => (
       </Menu.Item>
       <Menu.Item>
         下拉选项二
-      </Menu.Item>    
+      </Menu.Item>
     </Menu.SubMenu>
   </Menu>
 )
 BClickMenu.storyName = '纵向的 Menu'
-export const COpenedMenu:ComponentStory<typeof Menu> = (args) => (
+export const COpenedMenu: ComponentStory<typeof Menu> = (args) => (
   <Menu {...args} defaultIndex='0' mode="vertical" defaultOpenSubMenus={['2']}>
     <Menu.Item>
       cool link
@@ -64,7 +64,7 @@ export const COpenedMenu:ComponentStory<typeof Menu> = (args) => (
       </Menu.Item>
       <Menu.Item>
         下拉选项二
-      </Menu.Item>    
+      </Menu.Item>
     </Menu.SubMenu>
   </Menu>
 )

@@ -4,7 +4,7 @@ import { ComponentMeta } from '@storybook/react'
 
 import Select from './index'
 export default {
-  title: '第九章作业：Select',
+  title: 'Select',
   component: Select,
   id: 'Select',
   subcomponents: { 'Option': Select.Option },
@@ -25,7 +25,7 @@ export const ADefaultSelect = (args) => (
     <Select.Option value="nihao" />
     <Select.Option value="nihao2" />
     <Select.Option value="nihao3" />
-    <Select.Option value="disabled" disabled/>
+    <Select.Option value="disabled" disabled />
     <Select.Option value="nihao5" />
   </Select>
 )
@@ -53,6 +53,6 @@ export const CDisabledSelect = (args) => (
     <Select.Option value="nihao" />
     <Select.Option value="nihao2" />
     <Select.Option value="nihao3" />
-  </Select>  
+  </Select>
 )
 CDisabledSelect.storyName = '被禁用的 Select'
