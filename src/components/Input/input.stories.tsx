@@ -1,10 +1,22 @@
-import React from 'react'
+﻿import React from 'react'
 import { ComponentStory, ComponentMeta } from '@storybook/react'
 import { Input } from './input'
 export default {
   title: 'Input',
   id: 'Input',
   component: Input,
+  argTypes: {
+    prepend: {
+      control: {
+        type: null,
+      }
+    },
+    append: {
+      control: {
+        type: null,
+      }
+    }
+  },
   decorators: [
     (Story) => (
       <div style={{ width: '350px' }}>

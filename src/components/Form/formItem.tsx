@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useContext, useEffect } from 'react'
+﻿import React, { FC, ReactNode, useContext, useEffect } from 'react'
 import classNames from 'classnames'
 import { FormContext } from './form'
 import { CustomRule } from './useStore'
@@ -33,8 +33,8 @@ export const FormItem: FC<FormItemProps> = (props) => {
     validateTrigger
   } = props as SomeRequired<FormItemProps, 'getValueFromEvent' | 'trigger' | 'valuePropName' | 'validateTrigger'>
   const { dispatch, fields, initialValues, validateField } = useContext(FormContext)
-  const rowClass = classNames('viking-row', {
-    'viking-row-no-label': !label
+  const rowClass = classNames('reasy-row', {
+    'reasy-row-no-label': !label
   })
   useEffect(() => {
     const value = (initialValues && initialValues[name]) || ''
@@ -47,10 +47,10 @@ export const FormItem: FC<FormItemProps> = (props) => {
   const isRequired = rules?.some(rule => (typeof rule !== 'function') && rule.required)
   const hasError = errors && errors.length > 0
   const labelClass = classNames({
-    'viking-form-item-required': isRequired
+    'reasy-form-item-required': isRequired
   })
-  const itemClass = classNames('viking-form-item-control', {
-    'viking-form-item-has-error': hasError
+  const itemClass = classNames('reasy-form-item-control', {
+    'reasy-form-item-has-error': hasError
   })
   const onValueUpdate = (e:any) => {
     const value = getValueFromEvent(e)
@@ -90,18 +90,18 @@ export const FormItem: FC<FormItemProps> = (props) => {
   return (
     <div className={rowClass}>
       { label &&
-        <div className='viking-form-item-label'>
+        <div className='reasy-form-item-label'>
           <label title={label} className={labelClass}>
             {label}
           </label>
         </div>
       }
-      <div className='viking-form-item'>
+      <div className='reasy-form-item'>
         <div className={itemClass}>
           {returnChildNode}
         </div>
         { hasError && 
-          <div className='viking-form-item-explain'>
+          <div className='reasy-form-item-explain'>
             <span>{errors[0].message}</span>
           </div>
         }

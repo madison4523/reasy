@@ -1,4 +1,4 @@
-import React, { FC, useContext, ReactNode } from 'react'
+﻿import React, { FC, useContext, ReactNode } from 'react'
 import classNames from 'classnames'
 import Icon from '../Icon'
 import { SelectContext } from './select'
@@ -16,7 +16,7 @@ export interface SelectOptionProps {
 export const Option: FC<SelectOptionProps> = ({value, label, disabled, children, index}) => {
   const { onSelect, selectedValues, multiple } = useContext(SelectContext)
   const isSelected = selectedValues.includes(value)
-  const classes = classNames('viking-select-item', {
+  const classes = classNames('reasy-select-item', {
     'is-disabled': disabled,
     'is-selected': isSelected,
   })

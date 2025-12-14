@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+﻿import React, { FC } from 'react'
 import { UploadFile } from './upload'
 import Icon from '../Icon/icon'
 import Progress from '../Progress/progress'
@@ -14,10 +14,10 @@ export const UploadList: FC<UploadListProps> = (props) => {
   } = props
   console.log('firelist', fileList)
   return (
-    <ul className="viking-upload-list">
+    <ul className="reasy-upload-list">
       {fileList.map(item => {
         return (
-          <li className="viking-upload-list-item" key={item.uid}>
+          <li className="reasy-upload-list-item" key={item.uid}>
             <span className={`file-name file-name-${item.status}`}>
               <Icon icon="file-alt" theme="secondary" />
               {item.name}

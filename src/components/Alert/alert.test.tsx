@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { config } from 'react-transition-group'
 import { render, fireEvent } from '@testing-library/react'
 
@@ -26,7 +26,7 @@ describe('test Alert Component', () => {
   it('should render the correct default Alert', () => {
     const { getByText, container, queryByText } = render(<Alert {...testProps}/>)
     expect(queryByText('title')).toBeInTheDocument()
-    expect(container.querySelector('.viking-alert')).toHaveClass('viking-alert-default')
+    expect(container.querySelector('.reasy-alert')).toHaveClass('reasy-alert-default')
     fireEvent.click(getByText('times'))
     expect(testProps.onClose).toHaveBeenCalled()
     expect(queryByText('title')).not.toBeInTheDocument()
@@ -34,7 +34,7 @@ describe('test Alert Component', () => {
   it('should render the correct Alert based on different type and description', () => {
     const { container, queryByText } = render(<Alert {...typeProps}/>)
     expect(queryByText('title')).toHaveClass('bold-title')
-    expect(container.querySelector('.viking-alert')).toHaveClass('viking-alert-success')
+    expect(container.querySelector('.reasy-alert')).toHaveClass('reasy-alert-success')
     expect(queryByText('hello')).toBeInTheDocument()
     expect(queryByText('times')).not.toBeInTheDocument()
   })

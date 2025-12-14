@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Upload 文件上传组件
  * 
  * What（是什么）：
@@ -424,10 +424,10 @@ export const Upload: FC<UploadProps> = (props) => {
    */
   return (
     <div
-      className="viking-upload-component"
+      className="reasy-upload-component"
     >
       {/* 上传按钮区域 */}
-      <div className="viking-upload-input"
+      <div className="reasy-upload-input"
         style={{ display: 'inline-block' }}
         onClick={handleClick}>
         {/* 拖拽模式或普通模式 */}
@@ -439,7 +439,7 @@ export const Upload: FC<UploadProps> = (props) => {
         }
         {/* 隐藏的文件输入框 */}
         <input
-          className="viking-file-input"
+          className="reasy-file-input"
           style={{ display: 'none' }}
           ref={fileInput}
           onChange={handleFileChange}

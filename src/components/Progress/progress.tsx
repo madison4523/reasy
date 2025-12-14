@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Progress 进度条组件
  * 
  * What（是什么）：
@@ -117,9 +117,9 @@ const Progress: FC<ProgressProps> = (props) => {
    * 渲染进度条
    * 
    * 结构：
-   * <div className="viking-progress-bar">              // 最外层容器
-   *   <div className="viking-progress-bar-outer">      // 背景条（灰色）
-   *     <div className="viking-progress-bar-inner">    // 进度条（主题色）
+   * <div className="reasy-progress-bar">              // 最外层容器
+   *   <div className="reasy-progress-bar-outer">      // 背景条（灰色）
+   *     <div className="reasy-progress-bar-inner">    // 进度条（主题色）
    *       <span className="inner-text">30%</span>      // 百分比文字（可选）
    *     </div>
    *   </div>
@@ -137,15 +137,15 @@ const Progress: FC<ProgressProps> = (props) => {
    * - 这样可以清晰区分完成和未完成的视觉效果
    */
   return (
-    <div className="viking-progress-bar" style={styles}>
+    <div className="reasy-progress-bar" style={styles}>
       {/* 外层背景条 */}
       <div
-        className="viking-progress-bar-outer"
+        className="reasy-progress-bar-outer"
         style={{ height: `${strokeHeight}px` }}  // 动态高度
       >
         {/* 内层进度条 */}
         <div
-          className={`viking-progress-bar-inner color-${theme}`}  // 主题色 class
+          className={`reasy-progress-bar-inner color-${theme}`}  // 主题色 class
           style={{ width: `${percent}%` }}  // 动态宽度（关键）
         >
           {/* 百分比文字（条件渲染） */}

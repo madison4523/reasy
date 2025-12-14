@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Icon 图标组件,支持主题色切换
  * 
  * Why（为什么需要）：
@@ -74,13 +74,13 @@ export interface IconProps extends FontAwesomeIconProps {
  * 
  * How 工作流程：
  * 1. 用户传入 icon="check" theme="success"
- * 2. 组件生成 class：viking-icon icon-success
+ * 2. 组件生成 class：reasy-icon icon-success
  * 3. CSS 根据 .icon-success 应用绿色
  */
 export const Icon: FC<IconProps> = (props) => {
   const { className, theme, ...restProps } = props
 
-  const classes = classNames('viking-icon', className, {
+  const classes = classNames('reasy-icon', className, {
     [`icon-${theme}`]: theme  // 如：icon-primary
   })
 
@@ -107,7 +107,7 @@ export default Icon
  * 
  * Q1：为什么要封装 FontAwesome？
  * A：
- * - 统一样式：添加 viking-icon 基础 class
+ * - 统一样式：添加 reasy-icon 基础 class
  * - 主题集成：通过 theme 属性自动应用主题色
  * - 简化使用：默认配置符合项目需求
  * 

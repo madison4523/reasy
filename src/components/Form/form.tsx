@@ -1,4 +1,4 @@
-// WHAT: Form 表单组件，支持校验、受控、ref 操作
+﻿// WHAT: Form 表单组件，支持校验、受控、ref 操作
 // WHY: 统一表单管理，支持校验和数据收集，便于扩展
 // HOW: 通过 context 传递状态，useStore 管理数据，forwardRef 暴露方法
 import React, { ReactNode, createContext, forwardRef, useImperativeHandle } from 'react'
@@ -53,7 +53,7 @@ export const Form = forwardRef<IFormRef, FormProps>((props, ref) => {
     childrenNode = children
   }
   return (
-    <form name={name} className="viking-form" onSubmit={submitForm}>
+    <form name={name} className="reasy-form" onSubmit={submitForm}>
       <FormContext.Provider value={passedContext}>
         {childrenNode}
       </FormContext.Provider>

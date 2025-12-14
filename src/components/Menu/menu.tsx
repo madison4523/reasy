@@ -1,4 +1,4 @@
-// WHAT: Menu 导航菜单组件，支持横向/纵向、下拉、选中
+﻿// WHAT: Menu 导航菜单组件，支持横向/纵向、下拉、选中
 // WHY: 网站导航、分组、层级展示，提升交互体验
 // HOW: 通过 context 传递状态，动态渲染子项，支持选中和展开
 import React, { FC, useState, createContext, CSSProperties, ReactNode } from 'react'
@@ -48,7 +48,7 @@ export const Menu: FC<MenuProps> = (props) => {
   // WHAT: 计算菜单样式 class
   // WHY: 支持横向/纵向切换
   // HOW: classNames 拼接
-  const classes = classNames('viking-menu', className, {
+  const classes = classNames('reasy-menu', className, {
     'menu-vertical': mode === 'vertical',
     'menu-horizontal': mode !== 'vertical',
   })

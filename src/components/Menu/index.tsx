@@ -1,4 +1,4 @@
-// Menu 组件入口
+﻿// Menu 组件入口
 // 导航菜单，支持横向/纵向、选中、子菜单、禁用项
 // 典型用法：<Menu mode="horizontal"><MenuItem>首页</MenuItem></Menu>
 import { FC } from 'react'

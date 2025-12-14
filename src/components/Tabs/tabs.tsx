@@ -1,4 +1,4 @@
-import React, { FC, useState, FunctionComponentElement, ReactNode } from 'react'
+﻿import React, { FC, useState, FunctionComponentElement, ReactNode } from 'react'
 import classNames from 'classnames'
 import { TabItemProps } from './tabItem'
 export interface TabsProps {
@@ -39,7 +39,7 @@ export const Tabs: FC<TabsProps> = (props) => {
       }
     }
   }
-  const navClass = classNames('viking-tabs-nav', {
+  const navClass = classNames('reasy-tabs-nav', {
     'nav-line': type === 'line',
     'nav-card': type === 'card',
   })
@@ -47,7 +47,7 @@ export const Tabs: FC<TabsProps> = (props) => {
     return React.Children.map(children, (child, index) => {
       const childElement = child as FunctionComponentElement<TabItemProps>
       const { label, disabled } = childElement.props
-      const classes = classNames('viking-tabs-nav-item', {
+      const classes = classNames('reasy-tabs-nav-item', {
         'is-active': activeIndex === index,
         'disabled': disabled,
       })
@@ -70,11 +70,11 @@ export const Tabs: FC<TabsProps> = (props) => {
     })
   }
   return (
-    <div className={`viking-tabs ${className}`}>
+    <div className={`reasy-tabs ${className}`}>
       <ul className={navClass}>
         {renderNavLinks()}
       </ul>
-      <div className="viking-tabs-content">
+      <div className="reasy-tabs-content">
         {renderContent()}
       </div>
     </div>

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Alert 组件样式
  * 
  * What: 定义 Alert 组件的基础样式和四种主题变体
@@ -13,7 +13,7 @@ $alert-colors: (
   "danger": $danger,
 );
 
-.viking-alert {
+.reasy-alert {
   position: relative;
   padding: $alert-padding-y $alert-padding-x;
   margin-bottom: $alert-margin-bottom;
@@ -21,7 +21,7 @@ $alert-colors: (
   border-radius: $alert-border-radius;
 
   // 关闭按钮样式
-  .viking-alert-close {
+  .reasy-alert-close {
     position: absolute;
     top: 0;
     right: 0;
@@ -36,7 +36,7 @@ $alert-colors: (
   }
 
   // 描述信息样式
-  .viking-alert-desc {
+  .reasy-alert-desc {
     font-size: $alert-description-font-size;
     margin: $alert-description-top-margin 0 0;
   }
@@ -47,12 +47,12 @@ $alert-colors: (
  * 
  * What: 遍历 $alert-colors map
  * How: 
- *   - 使用插值表达式动态生成类名（如 .viking-alert-success）
+ *   - 使用插值表达式动态生成类名（如 .reasy-alert-success）
  *   - alert-style: 调用 mixin 生成背景色、边框色和文字颜色
  *   - darken 函数: 让边框颜色比背景色稍深一点，增加层次感
  */
 @each $color, $value in $alert-colors {
-  .viking-alert-#{$color} {
+  .reasy-alert-#{$color} {
     @include alert-style($value, darken($value, 5%), $white);
   }
 }

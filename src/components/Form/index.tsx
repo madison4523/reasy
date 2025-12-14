@@ -1,4 +1,4 @@
-// Form 组件入口
+﻿// Form 组件入口
 // 表单容器，支持表单项校验、布局、提交、重置等
 // 典型用法：<Form><FormItem name="username" /></Form>
 import { FC } from 'react'

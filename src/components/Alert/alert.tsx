@@ -1,4 +1,4 @@
-import React, { FC, useState } from 'react'
+﻿import React, { FC, useState } from 'react'
 import classNames from 'classnames'
 import Icon from '../Icon'
 import Transition from '../Transition'
@@ -23,10 +23,10 @@ export const Alert: FC<AlertProps> = (props) => {
     onClose,
     closable
   } = props
-  const classes = classNames('viking-alert', {
-    [`viking-alert-${type}`]: type,
+  const classes = classNames('reasy-alert', {
+    [`reasy-alert-${type}`]: type,
   })
-  const titleClass = classNames('viking-alert-title', {
+  const titleClass = classNames('reasy-alert-title', {
     'bold-title': description
   })
   const handleClose = (e: React.MouseEvent) => {
@@ -43,8 +43,8 @@ export const Alert: FC<AlertProps> = (props) => {
     >
       <div className={classes}>
         <span className={titleClass}>{title}</span>
-        {description && <p className="viking-alert-desc">{description}</p>}
-        {closable && <span className="viking-alert-close" onClick={handleClose}><Icon icon="times" /></span>}
+        {description && <p className="reasy-alert-desc">{description}</p>}
+        {closable && <span className="reasy-alert-close" onClick={handleClose}><Icon icon="times" /></span>}
       </div>
     </Transition>
   )

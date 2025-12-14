@@ -1,4 +1,4 @@
-/**
+﻿/**
  * AutoComplete 自动补全组件
  * 
  * What（是什么）：
@@ -296,7 +296,7 @@ export const AutoComplete: FC<AutoCompleteProps> = (props) => {
         timeout={300}                  // 动画时长
         onExited={() => { setSugestions([]) }}  // 退出后清空建议
       >
-        <ul className="viking-suggestion-list">
+        <ul className="reasy-suggestion-list">
           {/* loading 状态 */}
           {loading &&
             <div className="suggstions-loading-icon">
@@ -323,7 +323,7 @@ export const AutoComplete: FC<AutoCompleteProps> = (props) => {
    * 渲染组件
    */
   return (
-    <div className="viking-auto-complete" ref={componentRef}>
+    <div className="reasy-auto-complete" ref={componentRef}>
       <Input
         {...restProps}                // 传递所有 Input 属性
         value={inputValue}

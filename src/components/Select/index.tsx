@@ -1,4 +1,4 @@
-// Select 组件入口
+﻿// Select 组件入口
 // 下拉选择框，支持多选、搜索、禁用、分组
 // 典型用法：<Select><Option value="A">A</Option></Select>
 import { FC } from 'react'

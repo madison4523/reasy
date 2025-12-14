@@ -1,8 +1,6 @@
 /**
  * TypeScript 全局类型声明文件
- * 
- * What（是什么）：
- *   声明非 TypeScript 文件的模块类型，让 TS 可以导入这些文件
+ * 声明非 TypeScript 文件的模块类型，让 TS 可以导入这些文件
  * 
  * Why（为什么需要）：
  *   - TypeScript 默认只认识 .ts/.tsx 文件
@@ -14,9 +12,6 @@
  *   - const value: string：默认导出是 string 类型
  *   - 这样就可以 import content from './doc.mdx'
  * 
- * 使用场景：
- *   - Storybook 的 .stories.mdx 文档文件
- *   - 其他非标准文件格式（.svg、.json 等）
  * 
  * 面试点：
  *   - Q：什么是 declare module？

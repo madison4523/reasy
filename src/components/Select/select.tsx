@@ -1,4 +1,4 @@
-// WHAT: Select 下拉选择器组件，支持单选/多选、搜索、定制
+﻿// WHAT: Select 下拉选择器组件，支持单选/多选、搜索、定制
 // WHY: 替代原生 select，支持多选、搜索、定制，提升交互体验
 // HOW: 通过 context 传递状态，动态渲染选项，支持关闭/展开/多选
 import React, { FC, useState, createContext, useRef, FunctionComponentElement, useEffect, ReactNode } from 'react'
@@ -156,14 +156,14 @@ export const Select:FC<SelectProps> = (props) => {
       }
     })
   }
-  const containerClass = classNames('viking-select', {
+  const containerClass = classNames('reasy-select', {
     'menu-is-open': menuOpen,
     'is-disabled': disabled,
     'is-multiple': multiple,
   })
   return (
     <div className={containerClass} ref={containerRef}>
-      <div className="viking-select-input" onClick={handleClick}>
+      <div className="reasy-select-input" onClick={handleClick}>
         <Input
           ref={input}
           placeholder={placeholder} 
@@ -180,17 +180,17 @@ export const Select:FC<SelectProps> = (props) => {
             animation="zoom-in-top"
             timeout={300}
           >
-          <ul className="viking-select-dropdown">
+          <ul className="reasy-select-dropdown">
             {generateOptions()}
           </ul>
         </Transition>
       </SelectContext.Provider>
       {multiple &&
-        <div className="viking-selected-tags" style={{maxWidth: containerWidth.current - 32}}> 
+        <div className="reasy-selected-tags" style={{maxWidth: containerWidth.current - 32}}> 
           {
             selectedValues.map((value, index) => {
               return (
-                <span className="viking-tag" key={`tag-${index}`}>
+                <span className="reasy-tag" key={`tag-${index}`}>
                   {value}
                   <Icon icon="times" onClick={() => {handleOptionClick(value, true)}} />
                 </span>
@@ -204,7 +204,7 @@ export const Select:FC<SelectProps> = (props) => {
   )
 }
 Select.defaultProps = {
-  name: 'viking-select',
+  name: 'reasy-select',
   placeholder: '请选择'
 }
 export default Select;

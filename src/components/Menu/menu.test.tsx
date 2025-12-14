@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { render, RenderResult, fireEvent, waitFor } from '@testing-library/react'
 import Menu, {MenuProps} from './menu'
 import MenuItem from './menuItem'
@@ -52,10 +52,10 @@ const generateMenu = (props: MenuProps) => {
 }
 const createStyleFile = () => {
   const cssFile: string = `
-    .viking-submenu {
+    .reasy-submenu {
       display: none;
     }
-    .viking-submenu.menu-opened {
+    .reasy-submenu.menu-opened {
       display:block;
     }
   `
@@ -75,7 +75,7 @@ describe('test Menu and MenuItem component in default(horizontal) mode', () => {
   })
   it('should render correct Menu and MenuItem based on default props', () => {
     expect(menuElement).toBeInTheDocument()
-    expect(menuElement).toHaveClass('viking-menu test')
+    expect(menuElement).toHaveClass('reasy-menu test')
     expect(menuElement.querySelectorAll(':scope > li').length).toEqual(5)
     expect(activeElement).toHaveClass('menu-item is-active')
     expect(disabledElement).toHaveClass('menu-item is-disabled')

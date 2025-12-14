@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { ComponentMeta } from '@storybook/react'
 import { Upload } from './upload'
 import Button from '../Button/button'
@@ -20,7 +20,7 @@ export default {
 export const ASimpleUpload = (args) => (
   <Upload
     {...args}
-    action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+    action="https://httpbin.org/post"
   >
     <Button size="lg" btnType="primary"><Icon icon="upload" /> 点击上传 </Button>
   </Upload>
@@ -37,7 +37,7 @@ export const BCheckUpload = (args) => {
   return (
     <Upload
       {...args}
-      action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+      action="https://httpbin.org/post"
       beforeUpload={checkFileSize}
     >
       <Button size="lg" btnType="primary"><Icon icon="upload" /> 不能传大于50Kb！ </Button>
@@ -48,7 +48,7 @@ BCheckUpload.storyName = '上传前检查文件大小'
 export const CDragUpload = (args) => (
   <Upload
     {...args}
-    action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+    action="https://httpbin.org/post"
     name="fileName"
     multiple
     drag

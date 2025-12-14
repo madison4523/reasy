@@ -1,4 +1,4 @@
-import React, { FC, useState, DragEvent, ReactNode } from 'react'
+﻿import React, { FC, useState, DragEvent, ReactNode } from 'react'
 import classNames from 'classnames'
 
 interface DraggerProps {
@@ -9,7 +9,7 @@ interface DraggerProps {
 export const Dragger: FC<DraggerProps> = (props) => {
   const { onFile, children } = props
   const [ dragOver, setDragOver ] = useState(false)
-  const klass = classNames('viking-uploader-dragger', {
+  const klass = classNames('reasy-uploader-dragger', {
     'is-dragover': dragOver
   })
   const handleDrop = (e: DragEvent<HTMLElement>) => {

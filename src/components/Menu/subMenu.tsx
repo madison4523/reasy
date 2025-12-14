@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SubMenu 子菜单组件
  * 
  * What（是什么）：
@@ -175,7 +175,7 @@ export const SubMenu: FC<SubMenuProps> = ({ index, title, children, className })
    * - 这样可以唯一标识每个菜单项
    */
   const renderChildren = () => {
-    const subMenuClasses = classNames('viking-submenu', {
+    const subMenuClasses = classNames('reasy-submenu', {
       'menu-opened': menuOpen  // 展开时添加 class
     })
 

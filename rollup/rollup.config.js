@@ -1,36 +1,19 @@
-/**
- * Rollup 打包配置文件 - 组件库打包核心配置
- * 
- * What: 配置 Rollup 如何将 TypeScript + Sass 源码打包成可发布的 JS/CSS
- * Why: Rollup 相比 Webpack 更适合库项目（体积小、Tree-shaking 好）
- * How: 通过插件处理 TS编译、样式编译、依赖解析等
- */
-
-// === 导入 Rollup 插件 ===
 import typescript from 'rollup-plugin-typescript2'  // 编译 TypeScript
 import { nodeResolve } from '@rollup/plugin-node-resolve'  // 解析 node_modules 依赖
 import commonjs from '@rollup/plugin-commonjs'  // 转换 CommonJS 模块为 ES6
 import json from '@rollup/plugin-json'  // 支持导入 JSON 文件
 import sass from 'rollup-plugin-sass'  // 编译 Sass 为 CSS
 
-/**
- * TypeScript 编译配置覆盖
- * 
- * What: 覆盖 tsconfig.json 的部分配置
- * Why: 
- *  - declaration: true  生成 .d.ts 类型文件，用户安装后获得 TS 智能提示
- *  - exclude 排除测试和文档文件，减小打包体积（测试代码不应该出现在 npm 包中）
- */
 const overrides = {
   compilerOptions: {
     declaration: true  // 生成 TypeScript 类型声明文件 (.d.ts)
   },
   // 排除不需要打包的文件（测试、文档、测试配置）
   exclude: [
-    "src/**/*.test.tsx",      // 单元测试文件
-    "src/**/*.stories.tsx",   // Storybook 文档
-    "src/**/*.stories.mdx",   // Storybook MDX 文档
-    "src/setupTests.ts"       // Jest 测试配置
+    "src/**/*.test.tsx",
+    "src/**/*.stories.tsx",
+    "src/**/*.stories.mdx",
+    "src/setupTests.ts"
   ]
 }
 

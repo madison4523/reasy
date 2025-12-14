@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+﻿import React, { useRef } from 'react'
 import { ComponentMeta } from '@storybook/react'
 import Form, { IFormRef } from './form'
 import Item from './formItem'
@@ -55,7 +55,7 @@ export const ABasicForm = (args) => {
       <Item label='密码' name='password' rules={[{ type: 'string', required: true, min: 3, max: 8 }]}>
         <Input type="password" />
       </Item>
-      <div className='viking-form-submit-area'>
+      <div className='reasy-form-submit-area'>
         <Button type="submit" btnType='primary'>登陆</Button>
       </div>
     </Form>
@@ -100,7 +100,7 @@ export const BRegForm = (args) => {
         </Item>
         <span className="agree-text">注册即代表你同意<a href='#'>用户协议</a></span>
       </div>
-      <div className='viking-form-submit-area'>
+      <div className='reasy-form-submit-area'>
         <Button type="submit" btnType='primary'>登陆</Button>
       </div>
     </Form>
@@ -139,7 +139,7 @@ export const CFullForm = (args) => {
             </Item>
             <span className="agree-text">注册即代表你同意<a href='#'>用户协议</a></span>
           </div>
-          <div className='viking-form-submit-area'>
+          <div className='reasy-form-submit-area'>
             <Button type="submit" btnType='primary'>登陆 {isSubmitting ? '验证中' : '验证完毕'} {isValid ? '通过😄' : '没通过😢'} </Button>
             <Button type="button" onClick={resetAll}>重置</Button>
           </div>
